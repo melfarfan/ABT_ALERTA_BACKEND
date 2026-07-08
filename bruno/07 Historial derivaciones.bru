@@ -1,0 +1,20 @@
+meta {
+  name: 07 Historial derivaciones
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{base_url}}/derivaciones/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Muestra a qué número se derivó cada denuncia, el modo de envío
+  (telegram-directo / telegram-bot / correo / no-enviado) y si fue exitoso.
+}

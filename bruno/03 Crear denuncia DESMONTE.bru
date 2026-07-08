@@ -1,0 +1,33 @@
+meta {
+  name: 03 Crear denuncia DESMONTE
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/denuncias/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "canal": "web",
+    "descripcion": "Desmonte ilegal con topadoras y maquinaria pesada tumbando monte sin autorización",
+    "latitud": -16.3667,
+    "longitud": -60.95,
+    "nombre_denunciante": "Prueba Bruno"
+  }
+}
+
+docs {
+  ⚠️ DERIVACIÓN REAL: si Telethon tiene sesión iniciada, envía un
+  mensaje de Telegram REAL a TELEGRAM_DESMONTE_PHONE (+59170940008).
+  Respuesta esperada: categoria=desmonte, derivado_a=+59170940008,
+  modo_envio=telegram-directo.
+}

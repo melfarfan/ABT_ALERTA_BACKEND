@@ -1,0 +1,315 @@
+{
+ "type": "FeatureCollection",
+ "name": "areas_protegidas_bolivia",
+ "descripcion": "Geobase aproximada (bounding boxes) de las areas protegidas nacionales de Bolivia. Reemplazable por poligonos reales via scripts/actualizar_geobase.py (OSM/Overpass) o WDPA.",
+ "features": [
+  {
+   "type": "Feature",
+   "bbox": [
+    -69.5,
+    -14.9,
+    -67.5,
+    -12.5
+   ],
+   "properties": {
+    "name": "PN ANMI Madidi",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -61.9,
+    -15.2,
+    -60.2,
+    -13.5
+   ],
+   "properties": {
+    "name": "PN Noel Kempff Mercado",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -64.6,
+    -18.2,
+    -63.4,
+    -17.4
+   ],
+   "properties": {
+    "name": "PN ANMI Amboró",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -62.5,
+    -20.3,
+    -59.8,
+    -17.9
+   ],
+   "properties": {
+    "name": "PN ANMI Kaa-Iya del Gran Chaco",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -65.6,
+    -17.9,
+    -64.5,
+    -17.0
+   ],
+   "properties": {
+    "name": "PN Carrasco",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -66.6,
+    -16.9,
+    -64.9,
+    -15.4
+   ],
+   "properties": {
+    "name": "PN TIPNIS (Isiboro Sécure)",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -69.3,
+    -18.4,
+    -68.7,
+    -17.9
+   ],
+   "properties": {
+    "name": "PN Sajama",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -66.9,
+    -17.5,
+    -65.9,
+    -17.0
+   ],
+   "properties": {
+    "name": "PN Tunari",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -67.6,
+    -15.5,
+    -66.7,
+    -14.4
+   ],
+   "properties": {
+    "name": "RB TCO Pilón Lajas",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -69.6,
+    -15.3,
+    -68.8,
+    -14.5
+   ],
+   "properties": {
+    "name": "ANMI Apolobamba",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -68.2,
+    -16.4,
+    -67.7,
+    -16.1
+   ],
+   "properties": {
+    "name": "PN ANMI Cotapata",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -65.9,
+    -18.2,
+    -65.6,
+    -17.9
+   ],
+   "properties": {
+    "name": "PN Torotoro",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -63.9,
+    -22.0,
+    -63.5,
+    -21.0
+   ],
+   "properties": {
+    "name": "PN ANMI Serranía del Aguaragüe",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -59.9,
+    -20.3,
+    -57.5,
+    -18.9
+   ],
+   "properties": {
+    "name": "PN ANMI Otuquis",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -60.5,
+    -17.5,
+    -57.8,
+    -15.9
+   ],
+   "properties": {
+    "name": "ANMI San Matías",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -69.2,
+    -12.6,
+    -67.0,
+    -11.3
+   ],
+   "properties": {
+    "name": "RNVSA Manuripi",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -66.8,
+    -15.0,
+    -65.9,
+    -14.3
+   ],
+   "properties": {
+    "name": "EB del Beni",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -64.8,
+    -22.3,
+    -64.1,
+    -21.6
+   ],
+   "properties": {
+    "name": "RNFF Tariquía",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -64.9,
+    -19.2,
+    -64.4,
+    -18.8
+   ],
+   "properties": {
+    "name": "ANMI El Palmar",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -64.4,
+    -20.2,
+    -63.7,
+    -19.2
+   ],
+   "properties": {
+    "name": "PN ANMI Serranía del Iñao",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -65.1,
+    -21.9,
+    -64.6,
+    -21.3
+   ],
+   "properties": {
+    "name": "RB Cordillera de Sama",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -68.2,
+    -22.9,
+    -66.8,
+    -21.9
+   ],
+   "properties": {
+    "name": "RNFA Eduardo Avaroa",
+    "fuente": "SERNAP (bbox aproximado)"
+   },
+   "geometry": null
+  }
+ ]
+}

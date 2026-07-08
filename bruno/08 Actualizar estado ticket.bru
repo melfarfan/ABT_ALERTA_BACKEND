@@ -1,0 +1,27 @@
+meta {
+  name: 08 Actualizar estado ticket
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{base_url}}/denuncias/ABT-XXXXXXXX/estado
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "estado": "en_atencion",
+    "comentario": "Equipo de fiscalización en camino"
+  }
+}
+
+docs {
+  Reemplaza ABT-XXXXXXXX por el ticket_id devuelto al crear la denuncia.
+  Estados: recibida | derivada | en_atencion | resuelta | rechazada
+}

@@ -1,0 +1,27 @@
+meta {
+  name: 05 Denuncia con IMAGEN
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/denuncias/con-imagen
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  descripcion: Incendio con llamas visibles en la foto adjunta
+  latitud: -16.5
+  longitud: -62.0
+  nombre_denunciante: Prueba Bruno
+  canal: web
+  imagen: @file()
+}
+
+docs {
+  Selecciona un archivo JPG en el campo "imagen".
+  El agente de visión verifica autenticidad (EXIF):
+  - foto real con fuego/desmonte -> evidencia_guardada=true (MinIO)
+  - imagen descargada/captura    -> evidencia_rechazada con la razón
+}

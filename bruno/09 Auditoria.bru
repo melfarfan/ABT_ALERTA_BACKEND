@@ -1,0 +1,20 @@
+meta {
+  name: 09 Auditoria
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{base_url}}/auditoria/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Solo roles ADMIN y AUDITOR. Registra logins, cambios de estado,
+  creación de usuarios, etc.
+}

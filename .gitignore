@@ -1,0 +1,19 @@
+# Entorno y secretos — NUNCA subir
+.env
+*.session
+*.session-journal
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+
+# Bases de datos locales
+*.db
+*.db.bak
+
+# IDE
+.idea/
+.vscode/

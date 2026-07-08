@@ -1,0 +1,266 @@
+{
+  "uid": "abt-alerta",
+  "title": "ABT Alerta — Panel Nacional",
+  "tags": ["abt", "denuncias", "bolivia"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total denuncias",
+      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 0 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) AS total FROM denuncias"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "fixed", "fixedColor": "#1e8a3c" },
+          "unit": "none"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Incendios",
+      "gridPos": { "h": 5, "w": 4, "x": 4, "y": 0 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM denuncias WHERE categoria = 'incendio'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "fixed", "fixedColor": "#d22730" } },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Desmontes",
+      "gridPos": { "h": 5, "w": 4, "x": 8, "y": 0 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM denuncias WHERE categoria = 'desmonte'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "fixed", "fixedColor": "#7a4f2a" } },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Derivaciones exitosas",
+      "gridPos": { "h": 5, "w": 4, "x": 12, "y": 0 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM derivaciones WHERE exitoso = true"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "fixed", "fixedColor": "#1e8a3c" } },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "En áreas protegidas",
+      "gridPos": { "h": 5, "w": 4, "x": 16, "y": 0 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM denuncias WHERE en_area_protegida = true"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "fixed", "fixedColor": "#f2b705" } },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "FIRMS confirmados",
+      "gridPos": { "h": 5, "w": 4, "x": 20, "y": 0 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM denuncias WHERE firms_confirmado = true"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "fixed", "fixedColor": "#d22730" } },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "geomap",
+      "title": "Mapa nacional de denuncias — Bolivia",
+      "gridPos": { "h": 14, "w": 14, "x": 0, "y": 5 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT ticket_id, latitud, longitud, categoria, prioridad, estado FROM denuncias WHERE creado_en BETWEEN $__timeFrom() AND $__timeTo()"
+        }
+      ],
+      "options": {
+        "view": { "id": "coords", "lat": -16.5, "lon": -64.5, "zoom": 5 },
+        "basemap": { "type": "osm-standard", "name": "OpenStreetMap" },
+        "layers": [
+          {
+            "type": "markers",
+            "name": "Denuncias",
+            "location": {
+              "mode": "coords",
+              "latitude": "latitud",
+              "longitude": "longitud"
+            },
+            "config": {
+              "style": {
+                "size": { "fixed": 8 },
+                "color": { "field": "categoria" },
+                "opacity": 0.7
+              },
+              "showLegend": true
+            },
+            "tooltip": true
+          }
+        ],
+        "controls": { "showZoom": true, "mouseWheelZoom": true }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "incendio": { "color": "#d22730", "index": 0 },
+                "desmonte": { "color": "#7a4f2a", "index": 1 },
+                "otro": { "color": "#5b6e60", "index": 2 }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "type": "piechart",
+      "title": "Denuncias por categoría",
+      "gridPos": { "h": 7, "w": 5, "x": 14, "y": 5 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT categoria, count(*) AS cantidad FROM denuncias GROUP BY categoria"
+        }
+      ],
+      "options": {
+        "pieType": "donut",
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": true }
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "incendio" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#d22730" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "desmonte" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#7a4f2a" } }]
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "piechart",
+      "title": "Por estado de atención",
+      "gridPos": { "h": 7, "w": 5, "x": 19, "y": 5 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT estado, count(*) AS cantidad FROM denuncias GROUP BY estado"
+        }
+      ],
+      "options": {
+        "pieType": "donut",
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": true }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Denuncias por día",
+      "gridPos": { "h": 7, "w": 10, "x": 14, "y": 12 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('day', creado_en) AS time, categoria AS metric, count(*) AS valor FROM denuncias WHERE creado_en BETWEEN $__timeFrom() AND $__timeTo() GROUP BY 1, 2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "drawStyle": "bars", "fillOpacity": 60 },
+          "color": { "mode": "palette-classic" }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Últimas derivaciones por Telegram",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 19 },
+      "datasource": { "type": "postgres", "uid": "abt-postgres" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT d.creado_en AS fecha, d.ticket_id, d.categoria, d.telefono_destino, d.modo_envio, d.exitoso, dn.prioridad, dn.nombre_area_protegida FROM derivaciones d JOIN denuncias dn ON dn.ticket_id = d.ticket_id ORDER BY d.creado_en DESC LIMIT 50"
+        }
+      ],
+      "options": { "showHeader": true },
+      "fieldConfig": { "defaults": {}, "overrides": [] }
+    }
+  ]
+}

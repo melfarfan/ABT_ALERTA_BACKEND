@@ -1,0 +1,19 @@
+meta {
+  name: 10 Estadisticas
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{base_url}}/denuncias/estadisticas
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Totales por categoría, estado y prioridad (para el dashboard React/Grafana).
+}

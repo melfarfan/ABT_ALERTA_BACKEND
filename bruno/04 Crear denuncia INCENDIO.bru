@@ -1,0 +1,28 @@
+meta {
+  name: 04 Crear denuncia INCENDIO
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/denuncias/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "canal": "web",
+    "descripcion": "Incendio forestal descontrolado con llamas y mucho humo cerca de la comunidad",
+    "latitud": -16.5,
+    "longitud": -62.0,
+    "nombre_denunciante": "Prueba Bruno"
+  }
+}
+
+docs {
+  ⚠️ DERIVACIÓN REAL a TELEGRAM_INCENDIO_PHONE.
+  Además ejecuta la verificación geoespacial NASA FIRMS: la respuesta
+  incluye firms.confirmado, focos_cercanos y distancia_km.
+  Si la coordenada cae en área protegida, la prioridad sube (ALTA/CRITICA).
+}
